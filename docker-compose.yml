@@ -1,0 +1,57 @@
+
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: forum-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_2024
+      MYSQL_DATABASE: forum_db
+      MYSQL_USER: forum_user
+      MYSQL_PASSWORD: forum_password_2024
+      TZ: Asia/Shanghai
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-time-zone=+08:00
+    ports:
+      - "3306:3306"
+    volumes:
+      - forum_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password_2024"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: forum-backend
+    restart: always
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: forum_user
+      DB_PASSWORD: forum_password_2024
+      DB_NAME: forum_db
+      SECRET_KEY: forum-secret-key-2024-very-secure-random-string
+      TZ: Asia/Shanghai
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: forum-frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  forum_db_data:
+    driver: local

@@ -1,0 +1,34 @@
+# 依赖目录
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 构建产物
+dist/
+patch/
+build/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+forum_db_data/
+
+# 环境变量
+.env
+
+# Git
+.git/
+
+# 日志
+*.log
